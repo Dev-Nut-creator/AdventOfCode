@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="AOC-DAY-1/AOC-DAY-1.vcxproj" Id="a98bf23a-e3c6-4088-9580-5ddba2a7d51c" />
+  <Project Path="AOC-DAY-2/AOC-DAY-2.vcxproj" Id="bfa38df6-f034-4ce1-936b-6fa5ec435f9a" />
+</Solution>

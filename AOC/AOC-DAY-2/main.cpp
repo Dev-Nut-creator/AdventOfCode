@@ -64,7 +64,7 @@ auto main() -> int {
 	std::cout << "/////////" << std::endl;
 
 	//runs the program
-	//start on red
+	//start on largest distance
 	int totalDistance = 0;
 	int end = instructions['v'];
 	int currentPoint = instructions['v'];

@@ -112,9 +112,9 @@ int main() {
 	Int2 coord;
 	while(std::getline(input, lineData))
 	{
-		lineLength = lineData.length();
+		lineLength = lineData.size();
 		//scan the file. plot a coordinate location for each # symbol found
-		for (size_t i = 0; i < lineLength; ++i) {
+		for (size_t i = 0; i < lineData.size(); ++i) {
 
 			//generate the point and get the character at that point. then record it
 			coord.x = i;
@@ -149,21 +149,22 @@ int main() {
 			Int2 bl;
 			Int2 tr;
 			Int2 br;
-			//find another on a new line
+
 			tl = grid[i];
 
 			//check y values
-			int index = i + (lineLength);
+			int index = i + lineLength;
 			bool found = false;
 
 			Int2 current;
 
-			if (index < grid.size())
-				//current = grid[index];
 
-			while (index < grid.size())
+			int y = i;
+			int height = grid.size() / gridHeight;
+			while(y < height)
 			{
-				//keep offsetting y until # found
+				y += lineLength % lineLength;
+				current = grid[y];
 				if (current.symbol == '#') 
 				{
 					bl = current;
@@ -171,23 +172,21 @@ int main() {
 					break;
 				}
 
-				current  = grid[index];
-				index += (lineLength);	
 			}
+
 
 			if (found) 
 			{
 				//have top left and bottom left corner.
 				//for square. Width and height must be same. so offset along x by height from both corners
 				int height = bl.y - tl.y;
-				//find along grid x using height
-				//quick check for end # at end of row
-
-				if (((i % lineLength)) + height >= (lineLength))
+				
+				
+				if (i % lineLength + height >= lineLength)
 					continue;
 
 				tr = grid[i + height];
-				br = grid[(index - lineLength) + height];
+				br = grid[index + height];
 
 				std::cout << "TL " << tl.x << " x | " << tl.y << " y ." << std::endl;
 				std::cout << "bL " << bl.x << " x | " << bl.y << " y ." << std::endl;

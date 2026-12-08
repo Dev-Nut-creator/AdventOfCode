@@ -8,7 +8,6 @@
 
 #include <iostream>
 #include<algorithm>
-//sort based on distance
 
 //possible instructions. i love maps
 std::map<char, int> instructions =
